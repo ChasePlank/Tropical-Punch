@@ -1,0 +1,22 @@
+name: Decompile Scratch scripts
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  decompile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decompile project.json into readable per-sprite files
+        run: python3 tools/decompile.py
+      - name: Commit analysis folder
+        run: |
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add analysis
+          git commit -m "Add decompiled script analysis" || echo "nothing to commit"
+          git push
