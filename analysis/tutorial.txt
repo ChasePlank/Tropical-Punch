@@ -1,0 +1,31 @@
+# tutorial (Sprite)
+x=20 y=-138 size=100 direction=90 visible=False draggable=False rotation=all around layer=18
+currentCostume=3
+costumes:
+  0 tutorial -> c26d6eb2a9a1c1b30784710b285196c3.svg (center 85.75,19.25 res 1)
+  1 tutorial2 -> 933f1accdf145c6ebbd6fe4319be9bb6.svg (center 84.5,19.25 res 1)
+  2 tutorial3 -> 0e0591b5874799c6ecf3792576e35bca.svg (center 179.5,31.25 res 1)
+  3 tutorial4 -> c2ce2bd9e07529c64a366f5334d10aa7.svg (center 179,31.25 res 1)
+sounds:
+variables: {}
+
+## 3 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_show()
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=tutorial))
+control_wait(DURATION=5)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=tutorial2))
+control_wait(DURATION=5)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=tutorial3))
+control_wait(DURATION=5)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=tutorial4))
+control_wait(DURATION=5)
+
+event_whenflagclicked()
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)

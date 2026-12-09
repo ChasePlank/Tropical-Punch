@@ -1,0 +1,112 @@
+# Boss-health-bar (Sprite)
+x=-7.000839313358885 y=138.0032824330153 size=100 direction=90 visible=False draggable=False rotation=all around layer=23
+currentCostume=10
+costumes:
+  0 crab-boss-10 -> 72a4511c977ddc97cc9be2c0e684a83e.svg (center 202.5000000000001,14 res 1)
+  1 crab-boss-9 -> c1b21b3db92fd812e2f4a58eee5499f2.svg (center 202.49999000000014,14 res 1)
+  2 crab-boss-8 -> 49cf174d04c5b3b245feedd60d1853ae.svg (center 202.49999000000014,14 res 1)
+  3 crab-boss-7 -> b7f64507df6fca5a9d6e343e33d26b64.svg (center 202.49999000000014,14 res 1)
+  4 crab-boss-6 -> 321e407b6537df3043cfa9dd661cf144.svg (center 202.49999000000014,14 res 1)
+  5 crab-boss-5 -> d0df48c507e4b9c509f6f7743bd48564.svg (center 202.49999000000014,14 res 1)
+  6 crab-boss-4 -> 0bcd32ea0b57dc74d21fa25848859822.svg (center 202.49999000000014,14 res 1)
+  7 crab-boss-3 -> 6fbfe1bfe1e3ec84fb4685ac7aeab6a1.svg (center 202.49999000000014,14 res 1)
+  8 crab-boss-2 -> a6e1b895edfac304428dc6a682a2c355.svg (center 202.49999000000014,14 res 1)
+  9 crab-boss-1 -> 2d130ee0e659002d0dfbd80d7e224ca5.svg (center 202.49999000000014,14 res 1)
+  10 crab-boss-0 -> 6a1edbd8de6d4ab28bf253dd87b11139.svg (center 202.49999000000014,14 res 1)
+sounds:
+  pop -> 83a9787d4cb6f3b7632b4ddfebf74367.wav
+variables: {}
+
+## 4 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss)
+looks_gotofrontback(FRONT_BACK=front)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=10))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-10))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=9))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-9))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=8))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-8))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=7))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-7))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=6))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-6))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=5))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-5))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=4))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-4))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=3))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-3))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=2))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-2))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=1))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-1))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=0))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-0))
+        control_wait(DURATION=1)
+        looks_hide()
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-resume)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=10))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-10))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=9))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-9))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=8))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-8))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=7))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-7))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=6))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-6))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=5))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-5))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=4))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-4))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=3))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-3))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=2))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-2))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=1))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-1))
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=0))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=crab-boss-0))
+        control_wait(DURATION=1)
+        looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()

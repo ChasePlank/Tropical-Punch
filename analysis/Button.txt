@@ -1,0 +1,57 @@
+# Button (Sprite)
+x=-182 y=-134 size=20 direction=90 visible=False draggable=False rotation=all around layer=28
+currentCostume=0
+costumes:
+  0 Button -> ad9182b9082bef740f821211c09ee5f9.png (center 160,320 res 2)
+  1 Butt -> 430cde61e1f7c4c0d9238fc093656e03.png (center 160,320 res 2)
+sounds:
+variables: {}
+
+## 7 scripts
+
+event_whenflagclicked()
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Button))
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_show()
+    control_if(CONDITION=operator_equals(OPERAND1=$Helf, OPERAND2=0))
+      [SUBSTACK]
+        looks_hide()
+
+event_whenthisspriteclicked()
+control_if_else(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=Button))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:Settings)
+  [SUBSTACK2]
+    looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Button))
+    event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+    event_broadcast(BROADCAST_INPUT=broadcast:beach-music)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Butt))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_show()
+    control_if(CONDITION=operator_equals(OPERAND1=$Helf, OPERAND2=0))
+      [SUBSTACK]
+        looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)

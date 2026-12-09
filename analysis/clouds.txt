@@ -1,0 +1,21 @@
+# clouds (Sprite)
+x=423.867475 y=-10 size=100 direction=90 visible=False draggable=False rotation=all around layer=3
+currentCostume=0
+costumes:
+  0 costume1 -> a73e1fb41ad14a1f6dc7d256545ea1d0.svg (center 217.999995,208 res 1)
+sounds:
+variables: {}
+
+## 2 scripts
+
+event_whenflagclicked()
+looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=1)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    motion_gotoxy(X=450, Y=-10)
+    motion_glidesecstoxy(SECS=40, X=-450, Y=-10)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_hide()

@@ -1,0 +1,28 @@
+# Friendly (Sprite)
+x=-1.2352941176470722 y=-7.294117647058812 size=100 direction=90 visible=False draggable=False rotation=all around layer=27
+currentCostume=0
+costumes:
+  0 Keyboard  -> 95587c5f667dadb866eccc213ee5f7c8.svg (center 72.68759769689453,13.301492360332304 res 1)
+  1 Mobile -> 1fa67d294260e54846d7d76ac21aa580.svg (center 65.62140084876953,13.109039999999993 res 1)
+sounds:
+variables: {}
+
+## 5 scripts
+
+event_whenflagclicked()
+looks_hide()
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Keyboard ))
+
+event_whenthisspriteclicked()
+looks_nextcostume()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+looks_gotofrontback(FRONT_BACK=front)
+looks_show()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)

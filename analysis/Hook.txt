@@ -1,0 +1,172 @@
+# Hook (Sprite)
+x=-169 y=-65 size=10 direction=90 visible=False draggable=False rotation=all around layer=33
+currentCostume=0
+costumes:
+  0 Hook -> 01a2bad1975e572a6b888855976e6fdf.png (center 200,200 res 2)
+  1 Sh -> e48df220ddf120d92753ffbc0d418e35.png (center 200,200 res 2)
+sounds:
+variables: {}
+
+## 8 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookshot Miss)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Hook))
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+looks_hide()
+data_setvariableto(VARIABLE=Hookshot, VALUE=2)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$Hookshot, OPERAND2=2))
+      [SUBSTACK]
+        looks_show()
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Hook))
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=90))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=5)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=-90))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=-5)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=180))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=-5)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=0))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=5)
+            motion_pointindirection(DIRECTION=90)
+        control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=x)), OPERAND2=operator_equals(OPERAND1=$MobileItem, OPERAND2=1)))
+          [SUBSTACK]
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=90))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changexby(DX=5)
+                motion_pointindirection(DIRECTION=180)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot right)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=-90))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changexby(DX=-5)
+                motion_pointindirection(DIRECTION=0)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot left)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=180))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changeyby(DY=-5)
+                motion_pointindirection(DIRECTION=-90)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot down)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=0))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changeyby(DY=5)
+                motion_pointindirection(DIRECTION=90)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot up)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_hide()
+data_setvariableto(VARIABLE=Hookshot, VALUE=2)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$Hookshot, OPERAND2=2))
+      [SUBSTACK]
+        looks_show()
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Hook))
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=90))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=5)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=-90))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=-5)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=180))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=-5)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=0))
+          [SUBSTACK]
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=5)
+            motion_pointindirection(DIRECTION=90)
+        control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=x)), OPERAND2=operator_equals(OPERAND1=$MobileItem, OPERAND2=1)))
+          [SUBSTACK]
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=90))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changexby(DX=5)
+                motion_pointindirection(DIRECTION=180)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot right)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=-90))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changexby(DX=-5)
+                motion_pointindirection(DIRECTION=0)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot left)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=180))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changeyby(DY=-5)
+                motion_pointindirection(DIRECTION=-90)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot down)
+            control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=direction, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=0))
+              [SUBSTACK]
+                motion_goto(TO=motion_goto_menu(TO=Banan))
+                motion_changeyby(DY=5)
+                motion_pointindirection(DIRECTION=90)
+                looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sh))
+                event_broadcast(BROADCAST_INPUT=broadcast:Hookshot up)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)

@@ -1,0 +1,41 @@
+# down (Sprite)
+x=151.238572037717 y=-151.800294960292 size=15 direction=-90 visible=False draggable=False rotation=all around layer=32
+currentCostume=0
+costumes:
+  0 lef -> d64e23cfaaac33e374e8d42eb8c00e36.png (center 240,330 res 2)
+sounds:
+variables: {}
+
+## 4 scripts
+
+event_whenthisspriteclicked()
+control_repeat_until(CONDITION=operator_or(OPERAND2=operator_equals(OPERAND1=$down, OPERAND2=1), OPERAND1=operator_equals(OPERAND1=sensing_mousedown(), OPERAND2=false)))
+  [SUBSTACK]
+    data_changevariableby(VARIABLE=down, VALUE=1)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+data_setvariableto(VARIABLE=down, VALUE=0)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=Mobile))
+      [SUBSTACK]
+        looks_gotofrontback(FRONT_BACK=front)
+        looks_show()
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=Keyboard ))
+      [SUBSTACK]
+        looks_hide()
+    control_repeat_until(CONDITION=operator_or(OPERAND2=operator_equals(OPERAND1=sensing_mousedown(), OPERAND2=true), OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0)))
+      [SUBSTACK]
+        data_changevariableby(VARIABLE=down, VALUE=-1)

@@ -1,0 +1,10 @@
+# cherry (Sprite)
+x=5 y=-41 size=15 direction=90 visible=False draggable=False rotation=all around layer=9
+currentCostume=0
+costumes:
+  0 cherry -> 65f2dc480e576f3127975b5be56037d3.png (center 150,150 res 2)
+  1 beeg.cherry -> 30293c15529171904d7846be4608caf9.svg (center 65,100 res 1)
+sounds:
+variables: {}
+
+## 0 scripts

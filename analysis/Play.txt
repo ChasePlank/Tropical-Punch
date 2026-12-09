@@ -1,0 +1,27 @@
+# Play (Sprite)
+x=100 y=-130 size=40 direction=90 visible=True draggable=False rotation=all around layer=4
+currentCostume=0
+costumes:
+  0 Play -> 2406332149bbcbfcbe14d45d4d339c9b.png (center 480,240 res 2)
+  1 reference -> bf05acbb2820b315e953fb545efca62e.svg (center 217.50000000000003,101.24999999999997 res 1)
+sounds:
+variables: {}
+
+## 5 scripts
+
+event_whenflagclicked()
+looks_hide()
+motion_gotoxy(X=100, Y=-130)
+
+event_whenthisspriteclicked()
+event_broadcast(BROADCAST_INPUT=broadcast:Start)
+event_broadcast(BROADCAST_INPUT=broadcast:beach-music)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Start)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_show()

@@ -1,0 +1,9 @@
+# bownana (Sprite)
+x=51 y=19 size=15 direction=90 visible=False draggable=False rotation=all around layer=8
+currentCostume=0
+costumes:
+  0 bownana -> 165066d08523846253ffd8216defd901.png (center 80,340 res 2)
+sounds:
+variables: {}
+
+## 0 scripts

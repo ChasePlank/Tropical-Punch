@@ -1,0 +1,538 @@
+# Banan (Sprite)
+x=-169 y=-70 size=15 direction=0 visible=False draggable=False rotation=all around layer=35
+currentCostume=1
+costumes:
+  0 Banan.left -> 77933bc6cabe2be970d7c30d6ada5ff3.png (center 150,300 res 2)
+  1 Banan.up -> 4a26533a730767fe3d4a5ca8979c2215.png (center 300,90 res 2)
+  2 Banan.down -> fa29a1913cfda688822b070000585f45.png (center 300,90 res 2)
+  3 Banan.right -> 792c6cda033535b5d514cc866089f4e4.png (center 150,300 res 2)
+  4 Banan.right.-7 -> 24430ecbd260a90315003fc1ae78ec33.png (center 150,300 res 2)
+  5 Banan.right.-6 -> cfbad76aad6c6e870ab6a44f333a96eb.png (center 150,300 res 2)
+  6 Banan.right.-5 -> 109d7af50a9f9580c7f4ad7659d7794c.png (center 150,300 res 2)
+  7 Banan.right.-4 -> 8ed3f47777f3b46fecbf22348c660fca.png (center 150,300 res 2)
+  8 Banan.right.-3 -> 4e62bf61c6c4774a121dc12d99b4c42d.png (center 150,300 res 2)
+  9 Banan.right.-2 -> 3f46f4e7957618b2f367e011da4979b3.png (center 150,300 res 2)
+  10 Banan.right.-1 -> eb571bd9b5bff9d6fabf4fd43d0b963b.png (center 150,300 res 2)
+  11 Banan.right.0 -> 18a282c68dd44ead22ddab1df591b2a7.png (center 150,300 res 2)
+  12 left.blink -> 3cdae1536b2b29902db5a999997c3b86.svg (center 74.50650000000002,149.01300000000003 res 1)
+  13 right.blink -> f77fe9b12ca2e83d7252e71e9313dc28.svg (center 75,149.99999999999997 res 1)
+  14 down.blink -> 034a3ccfd06bcf4acd8ed866e6fac4aa.svg (center 150.09642163337497,45.51549212865916 res 1)
+sounds:
+  Fall Out Boy - Novocaine (Audio) -> 3438bcc4ceaabe21af1834936036e76e.wav
+variables: {}
+
+## 19 scripts
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Start)
+looks_show()
+motion_gotoxy(X=-39, Y=-114)
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=1))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=w)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=s)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=a)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=d)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=2))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$left, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$up, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=0)))
+      [SUBSTACK]
+        motion_changeyby(DY=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=90)))
+      [SUBSTACK]
+        motion_changexby(DX=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=180)))
+      [SUBSTACK]
+        motion_changeyby(DY=10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90)))
+      [SUBSTACK]
+        motion_changexby(DX=10)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.5)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+control_wait(DURATION=.5)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=1))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=w)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=s)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=a)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=d)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=w)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow))), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=s)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow))), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=a)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=d)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow))), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=2))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$left, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$up, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=0)))
+      [SUBSTACK]
+        motion_changeyby(DY=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=90)))
+      [SUBSTACK]
+        motion_changexby(DX=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=180)))
+      [SUBSTACK]
+        motion_changeyby(DY=10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90)))
+      [SUBSTACK]
+        motion_changexby(DX=10)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.5)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookstot Hit)
+motion_glideto(SECS=.25, TO=motion_glideto_menu(TO=ot))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hit)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=3)
+  [SUBSTACK]
+    control_wait(DURATION=.1)
+    looks_hide()
+    control_wait(DURATION=.1)
+    looks_show()
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=0))
+      [SUBSTACK]
+        motion_changeyby(DY=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=180))
+      [SUBSTACK]
+        motion_changeyby(DY=20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=90))
+      [SUBSTACK]
+        motion_changexby(DX=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90))
+      [SUBSTACK]
+        motion_changexby(DX=20)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 1)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 2))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 1))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 3))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 2))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 4))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 4)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 3))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 1)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 2))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 1))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 3))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 2))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_xposition(), OPERAND2=230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 4))
+        motion_setx(X=-180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-230), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 4)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 3))
+        motion_setx(X=180)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_yposition(), OPERAND2=180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 1)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 1))
+        motion_sety(Y=-170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_yposition(), OPERAND2=-180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 1)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 1))
+        motion_sety(Y=170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_yposition(), OPERAND2=180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 2))
+        motion_sety(Y=-170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_yposition(), OPERAND2=-180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 2)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 2))
+        motion_sety(Y=170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_yposition(), OPERAND2=180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 3))
+        motion_sety(Y=-170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_yposition(), OPERAND2=-180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 3)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 3))
+        motion_sety(Y=170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=motion_yposition(), OPERAND2=180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 5, 4)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 4, 4))
+        motion_sety(Y=-170)
+    control_if(CONDITION=operator_and(OPERAND1=operator_lt(OPERAND1=motion_yposition(), OPERAND2=-180), OPERAND2=operator_equals(OPERAND1=sensing_of(PROPERTY=backdrop name, OBJECT=sensing_of_object_menu(OBJECT=_stage_)), OPERAND2=row 4, 4)))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 4))
+        motion_sety(Y=170)
+    control_if(CONDITION=operator_gt(OPERAND1=motion_xposition(), OPERAND2=235))
+      [SUBSTACK]
+        motion_setx(X=235)
+    control_if(CONDITION=operator_gt(OPERAND1=motion_yposition(), OPERAND2=185))
+      [SUBSTACK]
+        motion_sety(Y=185)
+    control_if(CONDITION=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-235))
+      [SUBSTACK]
+        motion_setx(X=-235)
+    control_if(CONDITION=operator_lt(OPERAND1=motion_yposition(), OPERAND2=-185))
+      [SUBSTACK]
+        motion_sety(Y=-185)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbackdropswitchesto(BACKDROP=tutorial)
+looks_show()
+motion_gotoxy(X=-39, Y=-114)
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=1))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=2))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$left, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$up, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=0)))
+      [SUBSTACK]
+        motion_changeyby(DY=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=90)))
+      [SUBSTACK]
+        motion_changexby(DX=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=180)))
+      [SUBSTACK]
+        motion_changeyby(DY=10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90)))
+      [SUBSTACK]
+        motion_changexby(DX=10)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.5)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=boss-battle-end)
+motion_gotoxy(X=$x-pos, Y=$y-pos)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-death-counter, OPERAND2=20))
+      [SUBSTACK]
+        data_setvariableto(VARIABLE=x-pos, VALUE=motion_xposition())
+        data_setvariableto(VARIABLE=y-pos, VALUE=motion_yposition())
+        control_stop(STOP_OPTION=this script)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-hit)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=3)
+  [SUBSTACK]
+    looks_hide()
+    control_wait(DURATION=.1)
+    looks_show()
+    control_wait(DURATION=.1)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=0))
+      [SUBSTACK]
+        motion_changeyby(DY=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=180))
+      [SUBSTACK]
+        motion_changeyby(DY=20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=90))
+      [SUBSTACK]
+        motion_changexby(DX=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90))
+      [SUBSTACK]
+        motion_changexby(DX=20)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=restart)
+data_setvariableto(VARIABLE=Helf, VALUE=8)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+event_broadcast(BROADCAST_INPUT=broadcast:beach-music)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial hit)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=3)
+  [SUBSTACK]
+    looks_hide()
+    control_wait(DURATION=.1)
+    looks_show()
+    control_wait(DURATION=.1)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=0))
+      [SUBSTACK]
+        motion_changeyby(DY=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=180))
+      [SUBSTACK]
+        motion_changeyby(DY=20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=90))
+      [SUBSTACK]
+        motion_changexby(DX=-20)
+    control_if(CONDITION=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90))
+      [SUBSTACK]
+        motion_changexby(DX=20)
+event_broadcast(BROADCAST_INPUT=broadcast:tutorial-resume)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial-resume)
+control_wait(DURATION=.5)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    looks_gotofrontback(FRONT_BACK=front)
+    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=3)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=1))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=w)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=s)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=a)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=d)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=right arrow))), OPERAND2=operator_not(OPERAND=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=up arrow)), OPERAND2=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=down arrow)), OPERAND2=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=left arrow)))))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume #, OBJECT=sensing_of_object_menu(OBJECT=Friendly)), OPERAND2=2))
+      [SUBSTACK]
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.up))
+            motion_changeyby(DY=10)
+            motion_pointindirection(DIRECTION=0)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+            motion_changeyby(DY=-10)
+            motion_pointindirection(DIRECTION=180)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$left, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$up, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+            motion_changexby(DX=-10)
+            motion_pointindirection(DIRECTION=-90)
+        control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=$right, OPERAND2=1), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$down, OPERAND2=0), OPERAND2=operator_and(OPERAND1=operator_equals(OPERAND1=$up, OPERAND2=0), OPERAND2=operator_equals(OPERAND1=$left, OPERAND2=0)))))
+          [SUBSTACK]
+            looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+            motion_changexby(DX=10)
+            motion_pointindirection(DIRECTION=90)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=0)))
+      [SUBSTACK]
+        motion_changeyby(DY=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=90)))
+      [SUBSTACK]
+        motion_changexby(DX=-10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=180)))
+      [SUBSTACK]
+        motion_changeyby(DY=10)
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#60a5d7), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#5c6d6a), OPERAND2=operator_or(OPERAND1=sensing_touchingcolor(COLOR=#8a6a31), OPERAND2=sensing_touchingcolor(COLOR=#ffba24)))), OPERAND2=operator_equals(OPERAND1=motion_direction(), OPERAND2=-90)))
+      [SUBSTACK]
+        motion_changexby(DX=10)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.5)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+data_setvariableto(VARIABLE=equiped-weapon, VALUE=1)
+control_forever()
+  [SUBSTACK]
+    control_wait(DURATION=5)
+    control_if(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=Banan.left))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=left.blink))
+        control_wait(DURATION=0.5)
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.left))
+    control_if(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=Banan.right))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=right.blink))
+        control_wait(DURATION=0.5)
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.right))
+    control_if(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=Banan.down))
+      [SUBSTACK]
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=down.blink))
+        control_wait(DURATION=0.5)
+        looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Banan.down))
+
+control_forever()
+  [SUBSTACK]
+    sound_playuntildone(SOUND_MENU=sound_sounds_menu(SOUND_MENU=Fall Out Boy - Novocaine (Audio)))

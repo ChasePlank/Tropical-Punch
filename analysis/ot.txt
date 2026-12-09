@@ -1,0 +1,84 @@
+# ot (Sprite)
+x=-39 y=126 size=10 direction=90 visible=False draggable=False rotation=all around layer=5
+currentCostume=0
+costumes:
+  0 ot -> bd22d946d820b8f1081319943223e4d7.png (center 200,200 res 2)
+sounds:
+variables: {}
+
+## 7 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookshot up)
+looks_show()
+motion_goto(TO=motion_goto_menu(TO=Hook))
+motion_pointindirection(DIRECTION=90)
+motion_glidesecstoxy(SECS=.25, X=motion_xposition(), Y=operator_add(NUM1=motion_yposition(), NUM2=130))
+control_wait(DURATION=.2)
+control_if(CONDITION=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookstot Hit)
+    control_wait(DURATION=1)
+    looks_hide()
+control_if(CONDITION=operator_not(OPERAND=operator_or(OPERAND1=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))), OPERAND2=sensing_touchingcolor(COLOR=#8c6f3e))))
+  [SUBSTACK]
+    looks_hide()
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookshot Miss)
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookshot down)
+looks_show()
+motion_goto(TO=motion_goto_menu(TO=Hook))
+motion_pointindirection(DIRECTION=-90)
+motion_glidesecstoxy(SECS=.25, X=motion_xposition(), Y=operator_add(NUM1=motion_yposition(), NUM2=-130))
+control_wait(DURATION=.2)
+control_if(CONDITION=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookstot Hit)
+    control_wait(DURATION=1)
+    looks_hide()
+control_if(CONDITION=operator_not(OPERAND=operator_or(OPERAND1=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))), OPERAND2=sensing_touchingcolor(COLOR=#8c6f3e))))
+  [SUBSTACK]
+    looks_hide()
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookshot Miss)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookshot right)
+looks_show()
+motion_goto(TO=motion_goto_menu(TO=Hook))
+motion_pointindirection(DIRECTION=180)
+motion_glidesecstoxy(SECS=.25, X=operator_add(NUM1=motion_xposition(), NUM2=130), Y=motion_yposition())
+control_wait(DURATION=.2)
+control_if(CONDITION=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookstot Hit)
+    control_wait(DURATION=1)
+    looks_hide()
+control_if(CONDITION=operator_not(OPERAND=operator_or(OPERAND1=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))), OPERAND2=sensing_touchingcolor(COLOR=#8c6f3e))))
+  [SUBSTACK]
+    looks_hide()
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookshot Miss)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hookshot left)
+looks_show()
+motion_goto(TO=motion_goto_menu(TO=Hook))
+motion_pointindirection(DIRECTION=0)
+motion_glidesecstoxy(SECS=.25, X=operator_add(NUM1=motion_xposition(), NUM2=-130), Y=motion_yposition())
+control_wait(DURATION=.2)
+control_if(CONDITION=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookstot Hit)
+    control_wait(DURATION=1)
+    looks_hide()
+control_if(CONDITION=operator_not(OPERAND=operator_or(OPERAND1=operator_or(OPERAND1=operator_or(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=crate)), OPERAND2=sensing_touchingcolor(COLOR=#37b132)), OPERAND2=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore))), OPERAND2=sensing_touchingcolor(COLOR=#8c6f3e))))
+  [SUBSTACK]
+    looks_hide()
+    event_broadcast(BROADCAST_INPUT=broadcast:Hookshot Miss)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)

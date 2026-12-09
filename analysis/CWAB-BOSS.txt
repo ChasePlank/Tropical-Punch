@@ -1,0 +1,196 @@
+# CWAB-BOSS (Sprite)
+x=70 y=70 size=50 direction=-90 visible=False draggable=False rotation=all around layer=22
+currentCostume=0
+costumes:
+  0 CWAB-BOSS -> a4df739ed761aeb4822c8bb5d4a3eb07.png (center 280,250 res 2)
+sounds:
+variables: {}
+
+## 15 scripts
+
+event_whenflagclicked()
+control_stop(STOP_OPTION=other scripts in sprite)
+motion_gotoxy(X=70, Y=70)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-hit)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_wait(DURATION=1)
+event_broadcast(BROADCAST_INPUT=broadcast:crab-boss-resume)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-resume)
+control_wait(DURATION=2)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_lt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=150))
+      [SUBSTACK]
+        control_forever()
+          [SUBSTACK]
+            control_if(CONDITION=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=100))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=.01, X=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_xposition(), NUM2=49), NUM2=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=50), Y=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_yposition(), NUM2=49), NUM2=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=50))
+            control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=100, OPERAND2=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan))), OPERAND2=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=50)))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=.01, X=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_xposition(), NUM2=24), NUM2=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=25), Y=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_yposition(), NUM2=24), NUM2=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=25))
+            control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=50, OPERAND2=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan))), OPERAND2=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=0)))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=1, X=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan)), Y=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan)))
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#5c6d6a))
+              [SUBSTACK]
+                motion_changeyby(DY=-10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#60a5d7))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#ffba24))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#a07e42))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+                motion_changexby(DX=-10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#7b6235))
+              [SUBSTACK]
+                motion_changexby(DX=10)
+                motion_changeyby(DY=-10)
+
+event_whenflagclicked()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=Banan)))
+      [SUBSTACK]
+        event_broadcast(BROADCAST_INPUT=broadcast:crab-boss-hit)
+        control_stop(STOP_OPTION=this script)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_lt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=150))
+      [SUBSTACK]
+        control_forever()
+          [SUBSTACK]
+            control_if(CONDITION=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=100))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=.01, X=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_xposition(), NUM2=49), NUM2=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=50), Y=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_yposition(), NUM2=49), NUM2=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=50))
+            control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=100, OPERAND2=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan))), OPERAND2=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=50)))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=.01, X=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_xposition(), NUM2=24), NUM2=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=25), Y=operator_divide(NUM1=operator_add(NUM1=operator_multiply(NUM1=motion_yposition(), NUM2=24), NUM2=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan))), NUM2=25))
+            control_if(CONDITION=operator_and(OPERAND1=operator_gt(OPERAND1=50, OPERAND2=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan))), OPERAND2=operator_gt(OPERAND1=sensing_distanceto(DISTANCETOMENU=sensing_distancetomenu(DISTANCETOMENU=Banan)), OPERAND2=0)))
+              [SUBSTACK]
+                motion_glidesecstoxy(SECS=1, X=sensing_of(PROPERTY=x position, OBJECT=sensing_of_object_menu(OBJECT=Banan)), Y=sensing_of(PROPERTY=y position, OBJECT=sensing_of_object_menu(OBJECT=Banan)))
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#5c6d6a))
+              [SUBSTACK]
+                motion_changeyby(DY=-10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#60a5d7))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#ffba24))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#a07e42))
+              [SUBSTACK]
+                motion_changeyby(DY=10)
+                motion_changexby(DX=-10)
+            control_if(CONDITION=sensing_touchingcolor(COLOR=#7b6235))
+              [SUBSTACK]
+                motion_changexby(DX=10)
+                motion_changeyby(DY=-10)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-resume)
+motion_pointindirection(DIRECTION=90)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_and(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=Sord)), OPERAND2=operator_equals(OPERAND1=$Attackin, OPERAND2=1)), OPERAND2=operator_gt(OPERAND1=$crab-boss-helf, OPERAND2=0)))
+      [SUBSTACK]
+        data_changevariableby(VARIABLE=crab-boss-helf, VALUE=-1)
+        motion_setrotationstyle(STYLE=all around)
+        control_repeat(TIMES=3)
+          [SUBSTACK]
+            looks_hide()
+            control_wait(DURATION=0.1)
+            looks_show()
+            control_wait(DURATION=0.1)
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=0))
+      [SUBSTACK]
+        data_setvariableto(VARIABLE=crab-death-counter, VALUE=0)
+        motion_pointindirection(DIRECTION=-90)
+        control_repeat(TIMES=10)
+          [SUBSTACK]
+            looks_changeeffectby(EFFECT=PIXELATE, CHANGE=10)
+        looks_hide()
+        control_wait(DURATION=1)
+        event_broadcast(BROADCAST_INPUT=broadcast:boss-battle-end)
+        event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+        control_stop(STOP_OPTION=this script)
+
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss)
+looks_gotofrontback(FRONT_BACK=front)
+looks_seteffectto(EFFECT=PIXELATE, VALUE=0)
+looks_show()
+data_setvariableto(VARIABLE=crab-boss-helf, VALUE=10)
+motion_gotoxy(X=70, Y=140)
+motion_pointindirection(DIRECTION=90)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_and(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=Sord)), OPERAND2=operator_equals(OPERAND1=$Attackin, OPERAND2=1)), OPERAND2=operator_gt(OPERAND1=$crab-boss-helf, OPERAND2=0)))
+      [SUBSTACK]
+        data_changevariableby(VARIABLE=crab-boss-helf, VALUE=-1)
+        motion_setrotationstyle(STYLE=all around)
+        control_repeat(TIMES=3)
+          [SUBSTACK]
+            looks_hide()
+            control_wait(DURATION=0.1)
+            looks_show()
+            control_wait(DURATION=0.1)
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-boss-helf, OPERAND2=0))
+      [SUBSTACK]
+        data_setvariableto(VARIABLE=crab-death-counter, VALUE=0)
+        motion_pointindirection(DIRECTION=-90)
+        control_repeat(TIMES=10)
+          [SUBSTACK]
+            looks_changeeffectby(EFFECT=PIXELATE, CHANGE=10)
+        looks_hide()
+        control_wait(DURATION=1)
+        event_broadcast(BROADCAST_INPUT=broadcast:boss-battle-end)
+        control_stop(STOP_OPTION=this script)
+
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss-resume)
+control_wait(DURATION=0.5)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=Banan)))
+      [SUBSTACK]
+        event_broadcast(BROADCAST_INPUT=broadcast:crab-boss-hit)
+        control_stop(STOP_OPTION=this script)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss)
+control_wait(DURATION=0.5)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=Banan)))
+      [SUBSTACK]
+        event_broadcast(BROADCAST_INPUT=broadcast:crab-boss-hit)
+        control_stop(STOP_OPTION=this script)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=boss-battle-end)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)

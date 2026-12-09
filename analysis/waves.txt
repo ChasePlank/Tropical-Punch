@@ -1,0 +1,41 @@
+# waves (Sprite)
+x=11.32 y=8.68 size=100 direction=90 visible=False draggable=False rotation=all around layer=39
+currentCostume=0
+costumes:
+  0 waves -> 22f7297809dbbb68f708ef61bcc7b4c9.svg (center 249.17117,-86.99849999999998 res 1)
+sounds:
+variables: {}
+
+## 4 scripts
+
+event_whenflagclicked()
+looks_show()
+looks_gotofrontback(FRONT_BACK=front)
+looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+control_forever()
+  [SUBSTACK]
+    motion_gotoxy(X=0, Y=0)
+    motion_glidesecstoxy(SECS=0.25, X=0, Y=5)
+    motion_glidesecstoxy(SECS=0.25, X=5, Y=10)
+    motion_glidesecstoxy(SECS=0.25, X=10, Y=10)
+    motion_glidesecstoxy(SECS=0.25, X=15, Y=5)
+    motion_glidesecstoxy(SECS=0.25, X=15, Y=0)
+    motion_glidesecstoxy(SECS=0.25, X=10, Y=-5)
+    motion_glidesecstoxy(SECS=0.25, X=5, Y=-5)
+    motion_glidesecstoxy(SECS=0.25, X=0, Y=0)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_hide()
+
+event_whenflagclicked()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story6))
+      [SUBSTACK]
+        control_wait(DURATION=2)
+        looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_hide()

@@ -1,0 +1,65 @@
+# Story (Sprite)
+x=-1 y=-3 size=100 direction=90 visible=False draggable=False rotation=all around layer=42
+currentCostume=0
+costumes:
+  0 story1 -> 78418fbf9fcc2397e8762b6ccf7b23ba.svg (center 273.273275,201.95195 res 1)
+  1 story2 -> 50c816bbc57197d9fb4089faf43f537a.svg (center 262.012015,195.94593641141128 res 1)
+  2 story3 -> 2d44dc0b59c51fabc906b1bbfb67906c.svg (center 273.2732732732733,-121.1734028828829 res 1)
+  3 story4 -> 7f5bf3db4d74e5d3d97a792d5a1f0b72.svg (center 273.2732732732733,-121.1734028828829 res 1)
+  4 story5 -> d005052045601e4cd4508cae046d333b.svg (center 273.2732732732733,-121.1734028828829 res 1)
+  5 story6 -> e99b87890b7832b5cfc6eaab72dfb8e0.svg (center 273.2732732732733,194.92768285830837 res 1)
+  6 story7 -> 42a8242274b8f9adc77b89f6546e590f.svg (center 273.2732732732733,-118.74999714169144 res 1)
+  7 story8 -> 356323cc376d4019ea261bc2be7c9031.svg (center 273.2732732732733,-118.74999714169144 res 1)
+  8 story9 -> a5eeac082ad362348b07a3dadb03f3cb.svg (center 273.2732732732733,-117.74999714169144 res 1)
+  9 story10 -> e4246720a06c45dbc4e22680ed26aa4e.svg (center 273.2732732732733,-117.74999714169144 res 1)
+  10 story11 -> 7651293569ced4fc3bf6f1516adca49e.svg (center 273.2732732732733,-119.74999714169144 res 1)
+  11 story12 -> bf7d958048f8e4ef72b3b478f17600c2.svg (center 273.2732732732733,-123.07231714169143 res 1)
+  12 story13 -> d2f01eb9c1c66df03ed71a6249848941.svg (center 273.2732732732733,-123.07231714169143 res 1)
+  13 story14 -> 801aebe7ba41434a56e24c4467859eab.svg (center 273.2732732732733,-121.74999714169144 res 1)
+  14 story15 -> df4609a69db10a8967a5bab6b6282fef.svg (center 273.2732732732733,-119.74999714169144 res 1)
+  15 story16 -> 49181dc8053381899f45c2988528c1ca.svg (center 262.012015,197.65763973776362 res 1)
+  16 story17 -> 488abc824c4af48103a39f3df907f1b0.svg (center 262.012015,197.6576397377636 res 1)
+  17 story18 -> 9d69d1506f723fa658078b5c1f6a17ce.svg (center 262.012015,197.65763973776353 res 1)
+  18 story19 -> c34e0153e8d43d9fa63bc232031dec70.svg (center 262.012015,197.65763973776347 res 1)
+  19 story20 -> 0b61117f91896578969201bb4234bd50.svg (center 262.012015,197.65763973776342 res 1)
+sounds:
+variables: {}
+
+## 3 scripts
+
+event_whenflagclicked()
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+looks_gotofrontback(FRONT_BACK=front)
+looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=1)
+looks_show()
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=story1))
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=story20))
+      [SUBSTACK]
+        control_wait(DURATION=1)
+        event_broadcast(BROADCAST_INPUT=broadcast:Menu)
+        looks_hide()
+
+event_whenthisspriteclicked()
+control_if_else(CONDITION=operator_equals(OPERAND1=looks_costumenumbername(NUMBER_NAME=name), OPERAND2=story19))
+  [SUBSTACK]
+    control_repeat(TIMES=25)
+      [SUBSTACK]
+        sound_changevolumeby(VOLUME=-2)
+        looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-4)
+    looks_nextcostume()
+  [SUBSTACK2]
+    control_repeat(TIMES=20)
+      [SUBSTACK]
+        looks_changeeffectby(EFFECT=GHOST, CHANGE=5)
+        control_wait(DURATION=0.05)
+    looks_nextcostume()
+    control_repeat(TIMES=20)
+      [SUBSTACK]
+        looks_changeeffectby(EFFECT=GHOST, CHANGE=-5)
+        control_wait(DURATION=0.05)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_hide()

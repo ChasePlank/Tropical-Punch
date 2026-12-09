@@ -1,0 +1,10 @@
+# arrow (Sprite)
+x=60 y=18 size=15 direction=90 visible=False draggable=False rotation=all around layer=7
+currentCostume=0
+costumes:
+  0 arrow -> 0e4e5475266833291c72be6e7e233da8.png (center 320,70 res 2)
+  1 fore.arrow -> 573058bc908ebc420fdc5f40f60df64f.svg (center 165,65 res 1)
+sounds:
+variables: {}
+
+## 0 scripts

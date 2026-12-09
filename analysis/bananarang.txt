@@ -1,0 +1,9 @@
+# bananarang (Sprite)
+x=46 y=-36 size=15 direction=90 visible=False draggable=False rotation=all around layer=6
+currentCostume=0
+costumes:
+  0 bananarang -> e466fc6c9a9890d50f8db225247e36ea.png (center 120,210 res 2)
+sounds:
+variables: {}
+
+## 0 scripts

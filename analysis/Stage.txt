@@ -1,0 +1,108 @@
+# Stage (Stage)
+currentCostume=0
+costumes:
+  0 Menu -> 9ef0c8af7ecc2f96e2f84c78060bdcc3.png (center 475,360 res 2)
+  1 row 5, 1 -> ce827129c5dab3de2d6b7865b3cca32d.png (center 480,360 res 2)
+  2 row 5, 2 -> 0b4e8027cccf0ba72218b774ff744521.png (center 480,360 res 2)
+  3 row 5, 3 -> 0214826eba50fca65229dfdd2af19d3a.png (center 480,360 res 2)
+  4 row 5, 4 -> fb8571fe01e2fb9e10fc974312e0ad1a.png (center 480,360 res 2)
+  5 row 4, 1 -> 480c7315ddb7aaf1ab128e9ef3d45916.png (center 480,360 res 2)
+  6 row 4, 2 -> ee0abc505d9ce09ef2c19aab8b51b5e3.png (center 480,360 res 2)
+  7 row 4, 3 -> d87ca2751d627c62d14c6102d1e493ec.png (center 480,360 res 2)
+  8 row 4, 4 -> 4dddf062f27e1176e6aa612d49611039.png (center 480,360 res 2)
+  9 tutorial -> 480c7315ddb7aaf1ab128e9ef3d45916.png (center 480,360 res 2)
+  10 death -> 63e4b87ccbd80e7cf7ae2c97feda3423.svg (center 240.24024024024027,181.19814728763302 res 1)
+  11 fencing -> 2e970b2a51ebd76fb37e811962a70d73.svg (center 204.79158512825978,-42.49437153840688 res 1)
+  12 Story-characters -> 74807823fef5b900a6b0e58f45b5af74.svg (center 227.0000211242,175.0004501844 res 1)
+  13 backdrop2 -> 0bcaf65c7ecc51f4131a941fc6b75fcd.png (center 480,360 res 2)
+  14 story 1 -> 9cc44cf5f69f266ad491acfa3fb41b5a.svg (center 240.99098851351332,180.18018999999975 res 1)
+  15 story 2 -> 25b2c214a2a058bb36b45124f256dbcc.svg (center 240.99098851351332,180.18018999999958 res 1)
+  16 story 3 -> bd65eed6265f6d278860879658670f5e.svg (center 312.4624624624623,180.18018999999933 res 1)
+  17 story 4 -> 051a28d8cb6d173066bad541d109f7c6.svg (center 240.99099246246232,180.18018999999924 res 1)
+  18 story 5 -> c934ba4ed88e1294964f785e7924d716.svg (center 240.99099246246232,180.18018999999907 res 1)
+  19 story 6 -> e30c075149e7abfec041a2e79ed5c366.svg (center 240.99099246246232,180.180189999999 res 1)
+  20 story 7 -> aa98c94eb0712ab44783f96f372248ce.svg (center 240.99099246246232,180.1801899999989 res 1)
+  21 story 8 -> 6b3356bde2cb4058a20d09fc1c5cc162.svg (center 240.99099246246232,180.18018999999882 res 1)
+  22 story 9 -> c6f52d958a5c02fc09e147cc4b0ab0f8.svg (center 240.99099246246232,180.18018999999873 res 1)
+  23 story 10 -> 4671d4f969b1e72ad9034ecf40388717.svg (center 240.99099246246232,180.18018999999856 res 1)
+sounds:
+  menu -> f053e6b11a5fda9ee70aac416caa3101.mp3
+  adventure -> 7d2badb0b353dae3c0b592b63a2141e3.mp3
+  a bit of hope -> 08d6c5ce5ad48beed8856fd05052b51a.mp3
+  surf -> e92bb9468319eb84e750438fd46c7f5c.mp3
+  platforming fast -> 0cdb7f9a1485443599cf87d654f49e1d.mp3
+  platforming slowest -> c3386336c6985f50e62d74893cf02310.mp3
+variables: {"my variable": 0, "Helf": "8", "right": "0", "up": 0, "left": "0", "down": "0", "Attackin": "0", "Stamina": "12", "MobileAttack": "0", "volume": "0", "Hookshot": "2", "MobileItem": "0", "CrabHelf": "1", "TurtHelf": "5", "crab-death-counter": "0", "crab-boss-helf": 0, "x-pos": 151, "y-pos": -30, "equiped-weapon": "1", "equiped-item": 0}
+
+## 5 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Start)
+looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=row 5, 1))
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=$crab-death-counter, OPERAND2=20))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=arena))
+        event_broadcastandwait(BROADCAST_INPUT=broadcast:crab-boss)
+
+event_whenflagclicked()
+looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 1))
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story6))
+      [SUBSTACK]
+        control_wait(DURATION=2)
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 2))
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story8))
+      [SUBSTACK]
+        control_wait(DURATION=1)
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 3))
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story9))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 4))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story10))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 5))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story11))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 6))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story12))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 7))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story13))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 8))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story14))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 9))
+        control_wait(DURATION=1)
+    control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story15))
+      [SUBSTACK]
+        looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=story 10))
+        control_wait(DURATION=1)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=tutorial))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+control_if(CONDITION=operator_equals(OPERAND1=$Helf, OPERAND2=0))
+  [SUBSTACK]
+    event_broadcast(BROADCAST_INPUT=broadcast:death)
+    control_repeat(TIMES=100)
+      [SUBSTACK]
+        looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+        control_wait(DURATION=.001)
+    looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=death))
+    control_repeat(TIMES=100)
+      [SUBSTACK]
+        looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=1)
+        control_wait(DURATION=.001)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_switchbackdropto(BACKDROP=looks_backdrops(BACKDROP=Menu))

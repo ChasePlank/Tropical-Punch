@@ -1,0 +1,97 @@
+# orange (Sprite)
+x=0 y=-48 size=15 direction=90 visible=False draggable=False rotation=all around layer=25
+currentCostume=0
+costumes:
+  0 Or -> 1bf761d6963c7073bfcc267cc4b2421f.png (center 150,200 res 2)
+sounds:
+  menu -> f053e6b11a5fda9ee70aac416caa3101.mp3
+  adventure -> 7d2badb0b353dae3c0b592b63a2141e3.mp3
+  a bit of hope -> 08d6c5ce5ad48beed8856fd05052b51a.mp3
+  surf -> e92bb9468319eb84e750438fd46c7f5c.mp3
+  platforming fast -> 0cdb7f9a1485443599cf87d654f49e1d.mp3
+  platforming slowest -> c3386336c6985f50e62d74893cf02310.mp3
+  Panic! At The Disco: House of Memories -> cb8b7e28f74ecbef8588bc6297bab5df.wav
+  Video Game 2 -> 287c477da485506c5b4ce37c57a64b5f.wav
+  Nature Ambiance.normal -> c62078a8af802a7595336209a7a3fa5c.wav
+  Nature Ambiance -> 15913242b96dd6086edf520931506dcd.wav
+  Waves -> d1377018d2890bab3ee18264efaaa79e.wav
+variables: {}
+
+## 9 scripts
+
+event_whenkeypressed(KEY_OPTION=m)
+sound_setvolumeto(VOLUME=0)
+motion_gotoxy(X=-50, Y=-48)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=beach-music)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_hide()
+sound_stopallsounds()
+control_forever()
+  [SUBSTACK]
+    sound_setvolumeto(VOLUME=operator_add(NUM1=motion_xposition(), NUM2=50))
+    sound_playuntildone(SOUND_MENU=sound_sounds_menu(SOUND_MENU=Nature Ambiance))
+
+event_whenflagclicked()
+sound_setvolumeto(VOLUME=100)
+motion_gotoxy(X=0, Y=-48)
+looks_hide()
+control_forever()
+  [SUBSTACK]
+    sound_playuntildone(SOUND_MENU=sound_sounds_menu(SOUND_MENU=Waves))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+sound_stopallsounds()
+sound_play(SOUND_MENU=sound_sounds_menu(SOUND_MENU=menu))
+looks_gotofrontback(FRONT_BACK=front)
+control_stop(STOP_OPTION=other scripts in sprite)
+looks_show()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=_mouse_)), OPERAND2=sensing_mousedown()))
+      [SUBSTACK]
+        control_repeat_until(CONDITION=operator_not(OPERAND=sensing_mousedown()))
+          [SUBSTACK]
+            motion_setx(X=sensing_mousex())
+            motion_sety(Y=-48)
+            control_if(CONDITION=operator_gt(OPERAND1=motion_xposition(), OPERAND2=50))
+              [SUBSTACK]
+                motion_setx(X=50)
+            control_if(CONDITION=operator_lt(OPERAND1=motion_xposition(), OPERAND2=-50))
+              [SUBSTACK]
+                motion_setx(X=-50)
+    sound_setvolumeto(VOLUME=operator_add(NUM1=motion_xposition(), NUM2=50))
+
+event_whenbackdropswitchesto(BACKDROP=tutorial)
+control_stop(STOP_OPTION=other scripts in sprite)
+sound_stopallsounds()
+control_forever()
+  [SUBSTACK]
+    sound_playuntildone(SOUND_MENU=sound_sounds_menu(SOUND_MENU=surf))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+sound_setvolumeto(VOLUME=100)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+control_forever()
+  [SUBSTACK]
+    sound_playuntildone(SOUND_MENU=sound_sounds_menu(SOUND_MENU=menu))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenflagclicked()
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Story)), OPERAND2=story19), OPERAND2=sensing_mousedown()))
+      [SUBSTACK]
+        control_repeat(TIMES=20)
+          [SUBSTACK]
+            sound_changevolumeby(VOLUME=-5)
+            control_wait(DURATION=0.05)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
+event_broadcast(BROADCAST_INPUT=broadcast:beach-music)

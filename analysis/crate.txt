@@ -1,0 +1,51 @@
+# crate (Sprite)
+x=63 y=-119 size=30 direction=90 visible=False draggable=False rotation=all around layer=1
+currentCostume=0
+costumes:
+  0 crate -> ded493cb33c4e6111004efebfed6aa9a.png (center 230,200 res 2)
+sounds:
+variables: {}
+
+## 8 scripts
+
+event_whenflagclicked()
+looks_gotofrontback(FRONT_BACK=back)
+looks_hide()
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+motion_gotoxy(X=63, Y=-119)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 2)
+motion_gotoxy(X=-8, Y=-120)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbackdropswitchesto(BACKDROP=tutorial)
+motion_goto(TO=motion_goto_menu(TO=_random_))
+control_if(CONDITION=sensing_touchingobject(TOUCHINGOBJECTMENU=sensing_touchingobjectmenu(TOUCHINGOBJECTMENU=fore)))
+  [SUBSTACK]
+    motion_goto(TO=motion_goto_menu(TO=_random_))
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+control_forever()
+  [SUBSTACK]
+    control_if_else(CONDITION=operator_or(OPERAND1=operator_equals(OPERAND1=looks_backdropnumbername(NUMBER_NAME=name), OPERAND2=row 5, 1), OPERAND2=operator_equals(OPERAND1=looks_backdropnumbername(NUMBER_NAME=name), OPERAND2=row 5, 2)))
+      [SUBSTACK]
+        looks_show()
+      [SUBSTACK2]
+        looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)

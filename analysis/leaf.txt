@@ -1,0 +1,9 @@
+# leaf (Sprite)
+x=63 y=44 size=15 direction=90 visible=False draggable=False rotation=all around layer=12
+currentCostume=0
+costumes:
+  0 leaf -> 77f1316d5d58787cebc9ef9ef6df61a1.png (center 110,150 res 2)
+sounds:
+variables: {}
+
+## 0 scripts

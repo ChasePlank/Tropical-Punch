@@ -1,0 +1,22 @@
+# Trop (Sprite)
+x=64 y=96 size=80 direction=100 visible=True draggable=False rotation=all around layer=15
+currentCostume=0
+costumes:
+  0 Trop -> 7339fd719133cfd128b06c11bae36e20.png (center 435,113 res 2)
+sounds:
+variables: {}
+
+## 4 scripts
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Start)
+looks_hide()
+
+event_whenflagclicked()
+looks_hide()
+motion_gotoxy(X=64, Y=96)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_show()

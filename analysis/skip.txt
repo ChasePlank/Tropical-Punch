@@ -1,0 +1,22 @@
+# skip (Sprite)
+x=200 y=150 size=100 direction=90 visible=False draggable=False rotation=all around layer=43
+currentCostume=0
+costumes:
+  0 costume1 -> 2ae82bc37fd23801796e3a3b47d54083.svg (center 46.68844221105533,29.401898734177166 res 1)
+sounds:
+  pop -> 83a9787d4cb6f3b7632b4ddfebf74367.wav
+variables: {}
+
+## 3 scripts
+
+event_whenflagclicked()
+motion_gotoxy(X=200, Y=150)
+looks_gotofrontback(FRONT_BACK=front)
+looks_show()
+
+event_whenthisspriteclicked()
+event_broadcast(BROADCAST_INPUT=broadcast:Menu)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()

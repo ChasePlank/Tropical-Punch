@@ -1,0 +1,29 @@
+# Arena (Sprite)
+x=0 y=2 size=100 direction=90 visible=False draggable=False rotation=all around layer=21
+currentCostume=0
+costumes:
+  0 arena -> 9bbab273409df13a5182dec412b4c3d7.png (center 480,360 res 2)
+sounds:
+  pop -> 83a9787d4cb6f3b7632b4ddfebf74367.wav
+variables: {}
+
+## 4 scripts
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=boss-battle-end)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=crab-boss)
+looks_gotofrontback(FRONT_BACK=front)
+looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+looks_show()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()

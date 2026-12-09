@@ -1,0 +1,280 @@
+# Sord (Sprite)
+x=-169 y=-75 size=9 direction=180 visible=False draggable=False rotation=all around layer=37
+currentCostume=0
+costumes:
+  0 Sord -> 0f313068c5b43b35863931932d1873bf.png (center 400,150 res 2)
+  1 fore.sord -> 252c54513fd92ffba42e083aa8beb0c1.svg (center 200,75 res 1)
+sounds:
+variables: {}
+
+## 10 scripts
+
+event_whenflagclicked()
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_seteffectto(EFFECT=BRIGHTNESS, VALUE=0)
+data_setvariableto(VARIABLE=Attackin, VALUE=0)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sord))
+control_wait(DURATION=.5)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)), OPERAND2=operator_not(OPERAND=operator_equals(OPERAND1=$Stamina, OPERAND2=0))))
+      [SUBSTACK]
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.left))
+          [SUBSTACK]
+            data_changevariableby(VARIABLE=Attackin, VALUE=1)
+            data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+            motion_pointindirection(DIRECTION=-90)
+            motion_changexby(DX=-40)
+            motion_changeyby(DY=30)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=-2)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=2)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=20)
+            motion_pointindirection(DIRECTION=180)
+            data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.right))
+          [SUBSTACK]
+            data_changevariableby(VARIABLE=Attackin, VALUE=1)
+            data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+            motion_pointindirection(DIRECTION=90)
+            motion_changexby(DX=40)
+            motion_changeyby(DY=30)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=2)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=-2)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=-20)
+            motion_pointindirection(DIRECTION=180)
+            data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.down))
+          [SUBSTACK]
+            data_changevariableby(VARIABLE=Attackin, VALUE=1)
+            data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=10)
+            motion_pointindirection(DIRECTION=180)
+            motion_changexby(DX=30)
+            motion_changeyby(DY=-40)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-2)
+                motion_changexby(DX=-5)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=2)
+                motion_changexby(DX=-5)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=20)
+            motion_pointindirection(DIRECTION=180)
+            data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.up))
+          [SUBSTACK]
+            data_changevariableby(VARIABLE=Attackin, VALUE=1)
+            data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+            looks_gotofrontback(FRONT_BACK=front)
+            looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+            motion_pointindirection(DIRECTION=0)
+            motion_changexby(DX=30)
+            motion_changeyby(DY=40)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=2)
+                motion_changexby(DX=-5)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-2)
+                motion_changexby(DX=-5)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changeyby(DY=-20)
+            data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+            motion_pointindirection(DIRECTION=0)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Settings)
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Resume)
+looks_show()
+control_wait(DURATION=.5)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.left), OPERAND2=operator_and(OPERAND1=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space))), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=0))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        motion_changexby(DX=20)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.right), OPERAND2=operator_and(OPERAND1=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space))), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=0))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        motion_changexby(DX=-20)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.up), OPERAND2=operator_and(OPERAND1=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space))), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=0))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        looks_gotofrontback(FRONT_BACK=front)
+        looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+        motion_changeyby(DY=-5)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.down), OPERAND2=operator_and(OPERAND1=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space))), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=0))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        looks_gotofrontback(FRONT_BACK=front)
+        looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=10)
+        motion_changeyby(DY=15)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.8)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Hit)
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+data_setvariableto(VARIABLE=Attackin, VALUE=0)
+looks_switchcostumeto(COSTUME=looks_costume(COSTUME=Sord))
+control_wait(DURATION=0.5)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)), OPERAND2=operator_not(OPERAND=operator_equals(OPERAND1=$Stamina, OPERAND2=0))))
+      [SUBSTACK]
+        control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.left))
+          [SUBSTACK]
+            data_changevariableby(VARIABLE=Attackin, VALUE=1)
+            data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+            motion_pointindirection(DIRECTION=-90)
+            motion_changexby(DX=-40)
+            motion_changeyby(DY=30)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=-2)
+                control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.right))
+                  [SUBSTACK]
+                    data_changevariableby(VARIABLE=Attackin, VALUE=1)
+                    data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+                    motion_pointindirection(DIRECTION=90)
+                    motion_changexby(DX=40)
+                    motion_changeyby(DY=30)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=-5)
+                        motion_changexby(DX=2)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=-5)
+                        motion_changexby(DX=-2)
+                    motion_goto(TO=motion_goto_menu(TO=Banan))
+                    motion_changexby(DX=-20)
+                    motion_pointindirection(DIRECTION=180)
+                    data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+                control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.down))
+                  [SUBSTACK]
+                    data_changevariableby(VARIABLE=Attackin, VALUE=1)
+                    data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+                    looks_gotofrontback(FRONT_BACK=front)
+                    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+                    motion_pointindirection(DIRECTION=180)
+                    motion_changexby(DX=30)
+                    motion_changeyby(DY=-40)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=-2)
+                        motion_changexby(DX=-5)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=2)
+                        motion_changexby(DX=-5)
+                    motion_goto(TO=motion_goto_menu(TO=Banan))
+                    motion_changeyby(DY=20)
+                    motion_pointindirection(DIRECTION=180)
+                    data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+                control_if(CONDITION=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.up))
+                  [SUBSTACK]
+                    data_changevariableby(VARIABLE=Attackin, VALUE=1)
+                    data_changevariableby(VARIABLE=Stamina, VALUE=-1)
+                    looks_gotofrontback(FRONT_BACK=front)
+                    looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+                    motion_pointindirection(DIRECTION=0)
+                    motion_changexby(DX=30)
+                    motion_changeyby(DY=40)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=2)
+                        motion_changexby(DX=-5)
+                    control_repeat(TIMES=5)
+                      [SUBSTACK]
+                        motion_changeyby(DY=-2)
+                        motion_changexby(DX=-5)
+                    motion_goto(TO=motion_goto_menu(TO=Banan))
+                    motion_changeyby(DY=-20)
+                    data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+                    motion_pointindirection(DIRECTION=0)
+            control_repeat(TIMES=5)
+              [SUBSTACK]
+                motion_changeyby(DY=-5)
+                motion_changexby(DX=2)
+            motion_goto(TO=motion_goto_menu(TO=Banan))
+            motion_changexby(DX=20)
+            motion_pointindirection(DIRECTION=180)
+            data_changevariableby(VARIABLE=Attackin, VALUE=-1)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=tutorial)
+looks_show()
+data_setvariableto(VARIABLE=Attackin, VALUE=0)
+control_forever()
+  [SUBSTACK]
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.left), OPERAND2=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        motion_changexby(DX=20)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.right), OPERAND2=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        motion_changexby(DX=-20)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.up), OPERAND2=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        looks_gotofrontback(FRONT_BACK=front)
+        looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=2)
+        motion_changeyby(DY=-5)
+    control_if(CONDITION=operator_and(OPERAND1=operator_equals(OPERAND1=sensing_of(PROPERTY=costume name, OBJECT=sensing_of_object_menu(OBJECT=Banan)), OPERAND2=Banan.down), OPERAND2=operator_not(OPERAND=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)))))
+      [SUBSTACK]
+        motion_goto(TO=motion_goto_menu(TO=Banan))
+        motion_pointindirection(DIRECTION=180)
+        looks_gotofrontback(FRONT_BACK=front)
+        looks_goforwardbackwardlayers(FORWARD_BACKWARD=backward, NUM=4)
+        motion_changeyby(DY=15)
+    control_if(CONDITION=operator_or(OPERAND1=sensing_keypressed(KEY_OPTION=sensing_keyoptions(KEY_OPTION=space)), OPERAND2=operator_equals(OPERAND1=$MobileAttack, OPERAND2=1)))
+      [SUBSTACK]
+        control_wait(DURATION=0.5)
+
+event_whenbroadcastreceived(BROADCAST_OPTION=death)
+control_stop(STOP_OPTION=other scripts in sprite)
+control_repeat(TIMES=100)
+  [SUBSTACK]
+    looks_changeeffectby(EFFECT=BRIGHTNESS, CHANGE=-1)
+    control_wait(DURATION=.001)
+looks_hide()
+
+event_whenbroadcastreceived(BROADCAST_OPTION=Menu)
+looks_hide()
+control_stop(STOP_OPTION=other scripts in sprite)
+
+event_whenbackdropswitchesto(BACKDROP=row 5, 1)
+control_stop(STOP_OPTION=other scripts in sprite)
+event_broadcast(BROADCAST_INPUT=broadcast:Resume)
